@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "declaration": true,
+    "sourceMap": true,
+    "outDir": "dist",
+    "composite": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declarationMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@booking-system/common": ["libs/common/src/index.ts"],
+      "@booking-system/kafka": ["libs/kafka/src/index.ts"],
+      "@booking-system/event-store": ["libs/event-store/src/index.ts"],
+      "@booking-system/outbox": ["libs/outbox/src/index.ts"],
+      "@booking-system/idempotency": ["libs/idempotency/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+}

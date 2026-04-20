@@ -1,0 +1,41 @@
+{
+  "name": "distributed-booking-system",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Distributed Event-Driven Booking System",
+  "scripts": {
+    "infra:up": "PATH=/usr/local/bin:$PATH docker-compose -f infra/docker/docker-compose.yml up -d",
+    "infra:down": "PATH=/usr/local/bin:$PATH docker-compose -f infra/docker/docker-compose.yml down",
+    "infra:logs": "PATH=/usr/local/bin:$PATH docker-compose -f infra/docker/docker-compose.yml logs -f",
+    "build": "tsc -b",
+    "dev": "npm run dev --workspaces --if-present",
+    "test": "npm test --workspaces --if-present"
+  },
+  "workspaces": [
+    "libs/*",
+    "services/*"
+  ],
+  "devDependencies": {
+    "nx": "latest",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.1",
+    "rimraf": "^5.0.0",
+    "prettier": "^3.0.0",
+    "@types/node": "^20.0.0"
+  },
+  "nx": {
+    "targetDefaults": {
+      "build": {
+        "dependsOn": ["^build"],
+        "outputs": ["{projectRoot}/dist"]
+      },
+      "test": {
+        "inputs": ["default", "^default"]
+      }
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
